@@ -22,66 +22,6 @@ Implémenter un client web de la meilleure qualité possible pour le service de 
 Swagger: https://k.lvovan.dev/openapi.yaml
 API Key utilise le header X-API-Key
 
-# Schéma d'API
-```json
-{
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://kapout.invalid/schemas/game-event",
-  "type": "object",
-  "required": ["type", "gameStatus", "phase", "playersScores", "currentQuestion", "answers", "deadline"],
-  "properties": {
-    "type": { "enum": ["snapshot", "game-reset", "new-challenger", "game-started", "new-question", "question-ended", "game-ended"] },
-    "gameStatus": { "enum": ["pending", "playing", "ended"] },
-    "phase": { "enum": ["pending", "countdown", "question", "reveal", "ended"] },
-    "playersScores": { "type": "array", "items": { "$ref": "#/$defs/player" } },
-    "currentQuestion": { "oneOf": [{ "$ref": "#/$defs/question" }, { "type": "null" }] },
-    "answers": {
-      "oneOf": [
-        { "type": "null" },
-        { "type": "array", "items": { "$ref": "#/$defs/revealedAnswer" } }
-      ]
-    },
-    "deadline": { "type": ["string", "null"], "format": "date-time" },
-    "players": { "type": "array", "items": { "$ref": "#/$defs/player" } },
-    "question": { "$ref": "#/$defs/question" },
-    "delta": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 0 } }
-  },
-  "allOf": [
-    { "if": { "properties": { "phase": { "const": "reveal" } }, "required": ["phase"] }, "else": { "properties": { "answers": { "type": "null" } } } }
-  ],
-  "$defs": {
-    "player": {
-      "type": "object", "additionalProperties": false,
-      "required": ["id", "name", "avatar", "score"],
-      "properties": {
-        "id": { "type": "string", "format": "uuid" },
-        "name": { "type": "string", "minLength": 1, "maxLength": 40 },
-        "avatar": { "type": "string", "pattern": "^/api/avatars/[0-9a-f]{32}$", "description": "Root-relative URI of this player's picture. Resolve it against the API origin and fetch it with X-API-Key." },
-        "score": { "type": "integer", "minimum": 0 }
-      }
-    },
-    "question": {
-      "type": "object", "additionalProperties": false,
-      "required": ["id", "question", "multiple", "answers"],
-      "properties": {
-        "id": { "type": "string", "format": "uuid" },
-        "question": { "type": "string" },
-        "multiple": { "type": "boolean" },
-        "answers": { "type": "array", "items": { "$ref": "#/$defs/answer" } }
-      }
-    },
-    "answer": {
-      "type": "object", "additionalProperties": false, "required": ["id", "answer"],
-      "properties": { "id": { "type": "string", "format": "uuid" }, "answer": { "type": "string" } }
-    },
-    "revealedAnswer": {
-      "type": "object", "additionalProperties": false, "required": ["id", "answer", "correct"],
-      "properties": {
-        "id": { "type": "string", "format": "uuid" },
-        "answer": { "type": "string" }, "correct": { "type": "boolean" }
-      }
-    }
-  }
-}
+# Schéma des évènements de jeu
 
-```
+[Schema JSON](/schema/game-event.schema.json)
