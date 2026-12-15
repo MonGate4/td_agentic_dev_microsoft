@@ -1,7 +1,14 @@
 import "./style.css";
-import { renderShell } from "./views/shell";
+import { loadSession } from "./session";
+import { renderJoin } from "./views/join";
+import { renderLobby } from "./views/lobby";
 
 const app = document.querySelector<HTMLDivElement>("#app");
 if (!app) throw new Error("Impossible de trouver le point de départ de l'application.");
 
-renderShell(app);
+const { player, warning } = loadSession();
+if (player) {
+  renderLobby(app, player, warning);
+} else {
+  renderJoin(app, warning, (joined, sessionWarning) => renderLobby(app, joined, sessionWarning));
+}

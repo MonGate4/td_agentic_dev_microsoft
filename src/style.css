@@ -24,6 +24,12 @@ body {
   padding: 24px;
 }
 
+.join-layout {
+  display: grid;
+  width: min(100%, 1120px);
+  gap: 24px;
+}
+
 .paper {
   position: relative;
   width: min(100%, 680px);
@@ -68,6 +74,74 @@ p { font-size: 1.2rem; line-height: 1.5; }
 .blocks span:nth-child(3) { background: #e99b7a; }
 
 :focus-visible { outline: 4px solid #914028; outline-offset: 4px; }
+
+.steps {
+  display: grid;
+  gap: 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li { display: flex; align-items: center; gap: 12px; line-height: 1.4; }
+.steps span {
+  display: grid;
+  flex: 0 0 40px;
+  height: 40px;
+  place-items: center;
+  border: 3px solid #1a2843;
+  background: #84c9bc;
+  font-weight: 700;
+}
+
+.join h2 { margin-top: 0; font-size: 1.8rem; }
+form, fieldset, .upload-choice { display: grid; gap: 12px; }
+label, legend { font-weight: 700; }
+input, button { font: inherit; }
+input[type="text"], input:not([type]), input[type="file"] {
+  max-width: 100%;
+  padding: 12px;
+  border: 3px solid #1a2843;
+  border-radius: 0;
+  background: #fff;
+  color: #1a2843;
+}
+
+fieldset { min-width: 0; margin: 12px 0 0; padding: 16px; border: 3px solid #1a2843; }
+legend { padding: 0 6px; }
+.avatar-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.avatar-card {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 8px 4px;
+  border: 3px solid #1a2843;
+  background: #fff;
+  text-align: center;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.avatar-card:has(input:checked) { background: #f5c45c; box-shadow: 3px 3px 0 #1a2843; }
+.avatar-card canvas { width: min(100%, 72px); height: auto; image-rendering: pixelated; }
+input[type="radio"] { width: 22px; height: 22px; margin: 0; accent-color: #914028; }
+.upload-choice { margin-top: 8px; font-size: 0.95rem; }
+.upload-choice label:first-child { display: flex; align-items: center; gap: 8px; }
+.notice { min-height: 1.5em; margin: 0; font-size: 1rem; font-weight: 700; }
+button {
+  min-height: 52px;
+  padding: 12px 20px;
+  border: 3px solid #1a2843;
+  border-radius: 0;
+  background: #1a2843;
+  color: #fffdf4;
+  font-weight: 700;
+  cursor: pointer;
+}
+button:hover:not(:disabled) { background: #914028; }
+button:disabled { opacity: 0.7; cursor: wait; }
+
+@media (min-width: 850px) {
+  .join-layout { grid-template-columns: 1fr 1fr; align-items: start; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
